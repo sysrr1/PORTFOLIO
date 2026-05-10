@@ -1,0 +1,42 @@
+{
+  "name": "portfolio",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --turbopack",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "docker:build": "docker build -t portfolio .",
+    "docker:run": "docker run -p 3000:3000 portfolio",
+    "docker:compose": "docker-compose up",
+    "docker:stop": "docker-compose down",
+    "docker:push": "node scripts/push-to-ecr.js",
+    "aws:amplify:init": "amplify init",
+    "aws:amplify:deploy": "amplify push",
+    "aws:amplify:open": "amplify open",
+    "aws:amplify:delete": "amplify delete",
+    "aws:test": "npm run build && npm run start",
+    "deploy:local": "npm run build && docker build -t portfolio . && docker-compose up",
+    "deploy:aws": "echo 'Choose deployment option: aws:amplify:deploy or aws:ecr:push'"
+  },
+  "dependencies": {
+    "framer-motion": "^12.26.2",
+    "lucide-react": "^0.539.0",
+    "next": "15.4.6",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "recharts": "^3.6.0"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3",
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "15.4.6",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  }
+}

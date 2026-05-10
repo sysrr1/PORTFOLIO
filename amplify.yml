@@ -1,0 +1,29 @@
+version: 0.1
+
+frontend:
+  phases:
+    preBuild:
+      commands:
+        - echo "Installing dependencies..."
+        - npm ci
+    build:
+      commands:
+        - echo "Building the application..."
+        - npm run build
+        - echo "Build complete"
+  artifacts:
+    baseDirectory: .next
+    files:
+      - '**/*'
+  cache:
+    paths:
+      - node_modules/**/*
+      - .next/cache/**/*
+
+appRoot: /
+
+env:
+  variables:
+    NEXT_PUBLIC_API_URL: https://yourdomain.com
+    NODE_ENV: production
+    NEXT_PUBLIC_UNOPTIMIZED_IMAGES: 'false'

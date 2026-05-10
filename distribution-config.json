@@ -1,0 +1,85 @@
+{
+  "DistributionConfig": {
+    "CallerReference": "portfolio-distribution-2026",
+    "Comment": "CloudFront distribution for Portfolio",
+    "DefaultRootObject": "index.html",
+    "Origins": {
+      "Items": [
+        {
+          "Id": "S3Origin",
+          "DomainName": "portfolio-yourusername.s3.amazonaws.com",
+          "S3OriginConfig": {
+            "OriginAccessIdentity": ""
+          }
+        }
+      ],
+      "Quantity": 1
+    },
+    "DefaultCacheBehavior": {
+      "AllowedMethods": {
+        "Items": ["GET", "HEAD"],
+        "Quantity": 2
+      },
+      "CachePolicyId": "658327ea-f89d-4fab-a63d-7e88639e58f6",
+      "Compress": true,
+      "TargetOriginId": "S3Origin",
+      "ViewerProtocolPolicy": "redirect-to-https",
+      "TrustedSigners": {
+        "Enabled": false,
+        "Quantity": 0
+      }
+    },
+    "CacheBehaviors": [
+      {
+        "PathPattern": "/_next/*",
+        "AllowedMethods": {
+          "Items": ["GET", "HEAD"],
+          "Quantity": 2
+        },
+        "CachePolicyId": "658327ea-f89d-4fab-a63d-7e88639e58f6",
+        "Compress": true,
+        "TargetOriginId": "S3Origin",
+        "ViewerProtocolPolicy": "https-only"
+      },
+      {
+        "PathPattern": "/public/*",
+        "AllowedMethods": {
+          "Items": ["GET", "HEAD"],
+          "Quantity": 2
+        },
+        "CachePolicyId": "658327ea-f89d-4fab-a63d-7e88639e58f6",
+        "Compress": true,
+        "TargetOriginId": "S3Origin",
+        "ViewerProtocolPolicy": "https-only"
+      }
+    ],
+    "Enabled": true,
+    "IsIPV6Enabled": true,
+    "Aliases": {
+      "Items": ["yourdomain.com", "www.yourdomain.com"],
+      "Quantity": 2
+    },
+    "ViewerCertificate": {
+      "CloudFrontDefaultCertificate": true,
+      "MinimumProtocolVersion": "TLSv1.2_2021"
+    },
+    "CustomErrorResponses": {
+      "Items": [
+        {
+          "ErrorCode": 404,
+          "ResponseCode": "200",
+          "ResponsePagePath": "/index.html"
+        }
+      ],
+      "Quantity": 1
+    },
+    "Restrictions": {
+      "GeoRestriction": {
+        "Quantity": 0,
+        "RestrictionType": "none"
+      }
+    },
+    "HttpVersion": "http2and3",
+    "OriginRequestPolicyId": "216adef5-5c7f-47e4-b989-5492eafa07d3"
+  }
+}
